@@ -13,7 +13,8 @@
   "DELIVERY": "Delivery",
   "ADMIN_DELIVERIES": "Deliveries",
       "WALLET": "Points",
-      "ADMIN_WALLETS": "Points"
+      "ADMIN_WALLETS": "Points",
+      "ADMIN_MANAGE": "Manage"
 },
     "VENUES": {
       "SEARCH": "Search for a venue or dish",
@@ -640,6 +641,22 @@
     "POINTS_MARKUP_HINT": "The price in points is {{markup}}% higher: {{points}} points instead of {{tenge}} ₸. No Kaspi transfer needed",
     "PAID_WITH_POINTS": "Paid with points",
     "KITCHEN_PAID_POINTS": "Paid with points — no Kaspi check needed"
+  },
+  "ADMIN_MANAGE": {
+    "TITLE": "Manage",
+    "SUBTITLE": "Venues and users. Use “Manage” to edit any venue's menu.",
+    "VENUES": "Venues",
+    "USERS": "Users",
+    "MANAGE": "Manage",
+    "EMPTY": "Nothing found",
+    "SEARCH_PLACEHOLDER": "Name or phone",
+    "DELETED": "Deleted",
+    "CONFIRM_VENUE": "Delete venue “{{name}}” with its menu and order history? This can't be undone.",
+    "CONFIRM_USER": "Delete user {{name}} ({{phone}}) with their orders and points? This can't be undone.",
+    "CONFIRM_OWNER": "Delete owner {{name}} ({{phone}}) with venue “{{venue}}”, its menu and orders? This can't be undone.",
+    "ROLE_CLIENT": "Student",
+    "ROLE_VENUE_OWNER": "Owner",
+    "ROLE_ADMIN": "Admin"
   },
   "ADMIN_WALLET": {
     "TITLE": "Points and settlement",

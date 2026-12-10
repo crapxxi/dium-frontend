@@ -70,6 +70,12 @@ export class ManageVenueComponent implements OnInit, OnDestroy {
     this.loadInitialData(); 
   }
 
+  /** Открыли /manage-venue/:id (так заходит администратор) — сервер должен знать, какое заведение менять. */
+  private venueQuery(): string {
+    const id = this.route.snapshot.paramMap.get('id');
+    return id ? `?venueId=${encodeURIComponent(id)}` : '';
+  }
+
   loadInitialData() {
     this.isLoading = true;
     
@@ -130,7 +136,7 @@ export class ManageVenueComponent implements OnInit, OnDestroy {
       formData.append('image', this.selectedVenueFile);
     }
   
-    this.http.put(`${environment.apiUrl}/venues/manage`, formData)
+    this.http.put(`${environment.apiUrl}/venues/manage${this.venueQuery()}`, formData)
       .pipe(finalize(() => { 
         this.isSaving = false; 
         this.cdr.detectChanges(); 
@@ -186,7 +192,7 @@ export class ManageVenueComponent implements OnInit, OnDestroy {
     formData.append('productRequest', new Blob([JSON.stringify(this.productForm.getRawValue())], { type: 'application/json' }));
     formData.append('image', this.selectedFile);
 
-    this.http.post<Product>(`${environment.apiUrl}/products/venue/products`, formData)
+    this.http.post<Product>(`${environment.apiUrl}/products/venue/products${this.venueQuery()}`, formData)
       .pipe(finalize(() => { this.isAddingProduct = false; this.cdr.detectChanges(); }))
       .subscribe({
         next: (newProduct) => {
@@ -345,7 +351,7 @@ export class ManageVenueComponent implements OnInit, OnDestroy {
     if (!this.venue) return;
   
     
-    this.http.patch(`${environment.apiUrl}/venues/manage/toggleWork`, {})
+    this.http.patch(`${environment.apiUrl}/venues/manage/toggleWork${this.venueQuery()}`, {})
       .subscribe({
         next: () => {
           if (this.venue) {

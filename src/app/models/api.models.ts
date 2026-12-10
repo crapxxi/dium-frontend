@@ -371,3 +371,13 @@ export interface User {
   }
 
   export type AdminDeliveryAction = 'reassign' | 'cancel' | 'complete' | 'unlock';
+
+/** Пользователь в админке; venueId/venueName есть только у владельцев заведений. */
+export interface AdminUser {
+  id: number;
+  name: string;
+  phone: string;
+  role: 'CLIENT' | 'VENUE_OWNER' | 'ADMIN';
+  venueId: number | null;
+  venueName: string | null;
+}
