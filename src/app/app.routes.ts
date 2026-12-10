@@ -22,6 +22,7 @@ import { TwoFactorVerifyComponent } from './components/two-factor-verify/two-fac
 import { DeliveryComponent } from './components/delivery/delivery.component';
 import { AdminDeliveriesComponent } from './components/admin/admin-deliveries.component';
 import { AdminWalletsComponent } from './components/admin/admin-wallets.component';
+import { AdminManageComponent } from './components/admin/admin-manage.component';
 import { WalletComponent } from './components/wallet/wallet.component';
 
 export const routes: Routes = [
@@ -39,6 +40,7 @@ export const routes: Routes = [
   { path: 'delivery', component: DeliveryComponent },
   { path: 'wallet', component: WalletComponent },
   { path: 'admin/wallets', component: AdminWalletsComponent },
+  { path: 'admin/manage', component: AdminManageComponent },
   { path: 'create-venue', component:CreateVenueComponent},
   { path: 'manage-venue/:id', component:ManageVenueComponent},
   { path: 'support', component:SupportComponent},
